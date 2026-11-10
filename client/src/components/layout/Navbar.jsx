@@ -77,9 +77,8 @@ export function Navbar() {
                   <span className="font-extrabold text-xl tracking-tight text-forest-900 font-display">
                     Trip<span className="text-terracotta-500">Tally</span>
                   </span>
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-terracotta-500" />
                 </div>
-                <span className="text-[10px] uppercase font-semibold tracking-wider text-charcoal-400">
+                <span className="text-[11px] font-medium text-charcoal-500">
                   Plan & Settle Together
                 </span>
               </div>
@@ -128,12 +127,12 @@ export function Navbar() {
                     aria-expanded={userMenuOpen}
                     aria-haspopup="menu"
                     aria-label="User navigation menu"
-                    className="flex items-center gap-2.5 p-1.5 pl-3 rounded-2xl bg-white border border-ivory-300 hover:border-forest-600 shadow-soft-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
+                    className="flex items-center gap-2.5 p-1.5 pl-3 rounded-xl bg-white border border-ivory-300 hover:border-forest-600 shadow-soft-sm transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-600"
                   >
-                    <span className="text-xs font-bold text-charcoal-900 max-w-[120px] truncate">
+                    <span className="text-xs font-semibold text-charcoal-900 max-w-[120px] truncate">
                       {user.name}
                     </span>
-                    <div className="w-8 h-8 rounded-xl bg-forest-600 text-white flex items-center justify-center font-bold text-xs overflow-hidden">
+                    <div className="w-8 h-8 rounded-lg bg-forest-600 text-white flex items-center justify-center font-bold text-xs overflow-hidden">
                       {user.avatar ? (
                         <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                       ) : (
@@ -147,7 +146,7 @@ export function Navbar() {
                     <div
                       role="menu"
                       aria-orientation="vertical"
-                      className="absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-soft-xl border border-ivory-300 py-2 z-50 animate-fadeIn"
+                      className="absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-soft border border-ivory-200 py-2 z-50 animate-fadeIn"
                       onMouseLeave={() => setUserMenuOpen(false)}
                     >
                       <div className="px-4 py-2 border-b border-ivory-200">

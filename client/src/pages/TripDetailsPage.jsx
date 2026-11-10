@@ -197,7 +197,7 @@ export function TripDetailsPage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-64 rounded-3xl bg-ivory-200 animate-pulse" />
+        <div className="h-64 rounded-2xl bg-ivory-200 animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <TripCardSkeleton />
           <TripCardSkeleton />
@@ -209,7 +209,7 @@ export function TripDetailsPage() {
 
   if (error || !trip) {
     return (
-      <div className="p-8 text-center bg-white rounded-3xl border border-ivory-300 max-w-md mx-auto my-12 space-y-4 shadow-soft">
+      <div className="p-8 text-center bg-white rounded-2xl border border-ivory-200/90 max-w-md mx-auto my-12 space-y-4 shadow-soft-sm">
         <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
         <h3 className="text-lg font-bold text-charcoal-900 font-display">Trip Not Accessible</h3>
         <p className="text-xs text-charcoal-500">{error || 'You do not have permission to view this trip.'}</p>
@@ -282,7 +282,7 @@ export function TripDetailsPage() {
       </div>
 
       {/* Hero Banner */}
-      <div className="relative rounded-3xl bg-charcoal-900 text-white overflow-hidden shadow-soft-xl border border-ivory-300">
+      <div className="relative rounded-2xl bg-charcoal-900 text-white overflow-hidden shadow-soft-lg border border-charcoal-800">
         <div className="relative h-64 sm:h-80 w-full overflow-hidden">
           <img
             src={trip.coverImage || 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80'}
@@ -301,7 +301,7 @@ export function TripDetailsPage() {
               <Badge variant={statusVariants[trip.status] || 'forest'} size="md" withDot>
                 {trip.status.toUpperCase()}
               </Badge>
-              <span className="text-xs font-mono font-bold text-white bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-white/10 shadow-soft-sm">
+              <span className="text-xs font-mono tabular-nums font-semibold text-white bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-white/10 shadow-soft-xs">
                 {formatCurrency(trip.budget || 0, trip.currency)} Target Budget
               </span>
             </div>
@@ -319,7 +319,7 @@ export function TripDetailsPage() {
 
           {/* Hero Content */}
           <div className="absolute bottom-6 left-6 right-6 space-y-2">
-            <p className="text-xs sm:text-sm font-semibold text-terracotta-300 uppercase tracking-wider flex items-center gap-1.5">
+            <p className="text-xs sm:text-sm font-medium text-terracotta-300 flex items-center gap-1.5">
               <MapPin className="w-4 h-4" />
               {trip.destination}
             </p>
@@ -348,13 +348,13 @@ export function TripDetailsPage() {
         <div className="lg:col-span-8 space-y-6">
           
           {/* Section Tab Switcher */}
-          <div className="flex items-center gap-2 p-1 rounded-2xl bg-ivory-200/70 border border-ivory-300 w-full sm:w-fit overflow-x-auto">
+          <div className="flex items-center gap-2 p-1 rounded-xl bg-ivory-100 border border-ivory-200/90 w-full sm:w-fit overflow-x-auto">
             <button
               type="button"
               onClick={() => setActiveTab('itinerary')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                 activeTab === 'itinerary'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
@@ -364,9 +364,9 @@ export function TripDetailsPage() {
             <button
               type="button"
               onClick={() => setActiveTab('map')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                 activeTab === 'map'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
@@ -376,9 +376,9 @@ export function TripDetailsPage() {
             <button
               type="button"
               onClick={() => setActiveTab('expenses')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                 activeTab === 'expenses'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
@@ -388,9 +388,9 @@ export function TripDetailsPage() {
             <button
               type="button"
               onClick={() => setActiveTab('analytics')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                 activeTab === 'analytics'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
@@ -400,9 +400,9 @@ export function TripDetailsPage() {
             <button
               type="button"
               onClick={() => setActiveTab('packing')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all shrink-0 ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                 activeTab === 'packing'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >

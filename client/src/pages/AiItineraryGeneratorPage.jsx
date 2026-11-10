@@ -149,7 +149,7 @@ export default function AiItineraryGeneratorPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -167,7 +167,7 @@ export default function AiItineraryGeneratorPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50/80 border border-forest-200/70 text-forest-800 text-xs font-medium mb-4">
               <Sparkles className="w-3.5 h-3.5 text-terracotta-500" />
               <span>Google Gemini AI Assistant</span>
             </div>
@@ -219,32 +219,32 @@ export default function AiItineraryGeneratorPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-ivory-50 border border-ivory-200">
-              <span className="font-mono text-xs font-bold text-terracotta-600 block mb-2">01. DESTINATION</span>
+            <div className="p-6 rounded-xl bg-ivory-50/80 border border-ivory-200/90 shadow-soft-sm">
+              <span className="font-mono text-[11px] font-semibold text-terracotta-600 block mb-2">01. DESTINATION</span>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">Pick Any City or Circuit</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Choose domestic circuits like Manali, Goa, Kerala, Ladakh, or international spots.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-ivory-50 border border-ivory-200">
-              <span className="font-mono text-xs font-bold text-terracotta-600 block mb-2">02. DURATION & DATES</span>
+            <div className="p-6 rounded-xl bg-ivory-50/80 border border-ivory-200/90 shadow-soft-sm">
+              <span className="font-mono text-[11px] font-semibold text-terracotta-600 block mb-2">02. DURATION & DATES</span>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">Set Your Travel Window</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 From a quick 2-day weekend break to an in-depth 7-day road trip.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-ivory-50 border border-ivory-200">
-              <span className="font-mono text-xs font-bold text-terracotta-600 block mb-2">03. BUDGET IN RUPEES</span>
+            <div className="p-6 rounded-xl bg-ivory-50/80 border border-ivory-200/90 shadow-soft-sm">
+              <span className="font-mono text-[11px] font-semibold text-terracotta-600 block mb-2">03. BUDGET IN RUPEES</span>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">Tailored to Your Wallet</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Specify total or per-person budget in INR (₹) to guide stay and dining suggestions.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-ivory-50 border border-ivory-200">
-              <span className="font-mono text-xs font-bold text-terracotta-600 block mb-2">04. GROUP COMPANIONS</span>
+            <div className="p-6 rounded-xl bg-ivory-50/80 border border-ivory-200/90 shadow-soft-sm">
+              <span className="font-mono text-[11px] font-semibold text-terracotta-600 block mb-2">04. GROUP COMPANIONS</span>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">Solo, Friends or Family</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Paces and activities adapt for college friend circles, couples, or multi-generation families.
@@ -260,7 +260,7 @@ export default function AiItineraryGeneratorPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-forest-700 block mb-1">
+            <span className="text-xs font-semibold text-forest-700 block mb-1">
               Sample AI Outputs
             </span>
             <h2 className="font-serif text-3xl font-bold text-charcoal-900 mb-2">
@@ -272,14 +272,14 @@ export default function AiItineraryGeneratorPage() {
           </div>
 
           {/* Sample Switcher Tabs */}
-          <div className="flex justify-center gap-3 mb-8">
+          <div className="flex justify-center gap-2 mb-8">
             {sampleItineraries.map((s, idx) => (
               <button
                 key={s.destination}
                 onClick={() => setSelectedSample(idx)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   selectedSample === idx
-                    ? 'bg-forest-800 text-ivory-50 shadow-soft'
+                    ? 'bg-forest-800 text-ivory-50 shadow-soft-sm'
                     : 'bg-white text-charcoal-700 border border-ivory-200 hover:bg-ivory-100'
                 }`}
               >
@@ -289,14 +289,14 @@ export default function AiItineraryGeneratorPage() {
           </div>
 
           {/* Sample Card */}
-          <div className="bg-white rounded-3xl border border-ivory-200/90 p-6 sm:p-8 shadow-soft">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-ivory-200">
+          <div className="bg-white rounded-2xl border border-ivory-200/90 p-6 sm:p-8 shadow-soft-sm">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-ivory-200/80">
               <div>
                 <h3 className="font-serif text-2xl font-bold text-charcoal-900 mb-1">
                   {sampleItineraries[selectedSample].destination}
                 </h3>
                 <div className="flex flex-wrap items-center gap-4 text-xs text-charcoal-600">
-                  <span className="flex items-center gap-1 font-mono font-bold text-forest-700">
+                  <span className="flex items-center gap-1 font-medium tabular-nums text-forest-800">
                     <Calendar className="w-3.5 h-3.5" />
                     {sampleItineraries[selectedSample].duration}
                   </span>
@@ -304,7 +304,7 @@ export default function AiItineraryGeneratorPage() {
                     <Users className="w-3.5 h-3.5 text-charcoal-500" />
                     {sampleItineraries[selectedSample].travelers}
                   </span>
-                  <span className="flex items-center gap-1 font-bold text-charcoal-900">
+                  <span className="flex items-center gap-1 font-semibold text-charcoal-900 tabular-nums">
                     <IndianRupee className="w-3.5 h-3.5 text-forest-700" />
                     Estimated Budget: {formatINR(sampleItineraries[selectedSample].budget)}
                   </span>
@@ -322,9 +322,9 @@ export default function AiItineraryGeneratorPage() {
             </div>
 
             {/* Days Breakdown */}
-            <div className="space-y-6">
+            <div className="space-y-4">
               {sampleItineraries[selectedSample].days.map((day) => (
-                <div key={day.day} className="p-4 sm:p-5 rounded-2xl bg-ivory-50/70 border border-ivory-200/80">
+                <div key={day.day} className="p-4 sm:p-5 rounded-xl bg-ivory-50/70 border border-ivory-200/80">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 font-mono text-[11px] font-bold">
                       Day {day.day}
@@ -365,7 +365,7 @@ export default function AiItineraryGeneratorPage() {
             {aiFaqs.map((faq, idx) => (
               <div
                 key={faq.question}
-                className="rounded-2xl border border-ivory-200/90 overflow-hidden bg-ivory-50/50"
+                className="rounded-xl border border-ivory-200/90 overflow-hidden bg-ivory-50/50"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}

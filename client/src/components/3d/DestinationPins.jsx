@@ -2,6 +2,7 @@ import React, { useRef, useState, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
+import { Star } from 'lucide-react';
 import { DESTINATIONS, latLonToVector3 } from './worldData';
 
 /**
@@ -191,7 +192,7 @@ function DestinationMarker({ dest, radius, isSelected, onSelect, onHoverChange }
             }}
             className="pointer-events-auto cursor-pointer select-none -translate-y-3 animate-in fade-in zoom-in-95 duration-200"
           >
-            <div className="flex flex-col gap-1 p-2.5 rounded-2xl bg-[#03150F]/95 text-white backdrop-blur-xl border border-emerald-400/70 shadow-[0_16px_36px_rgba(0,0,0,0.75)] w-[180px] hover:border-terracotta-400 hover:scale-105 transition-all">
+            <div className="flex flex-col gap-1 p-2.5 rounded-xl bg-[#03150F]/95 text-white backdrop-blur-xl border border-emerald-400/70 shadow-[0_16px_36px_rgba(0,0,0,0.75)] w-[180px] hover:border-terracotta-400 hover:scale-105 transition-all">
               
               {/* Badge Row */}
               <div className="flex items-center justify-between gap-1">
@@ -199,8 +200,9 @@ function DestinationMarker({ dest, radius, isSelected, onSelect, onHoverChange }
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399] shrink-0" />
                   <span className="truncate">{dest.tag || 'Popular Circuit'}</span>
                 </span>
-                <span className="text-[10px] font-bold text-amber-300 font-mono shrink-0">
-                  ★ {dest.rating || '4.9'}
+                <span className="text-[10px] font-medium text-amber-300 font-mono shrink-0 flex items-center gap-1">
+                  <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300" />
+                  {dest.rating || '4.9'}
                 </span>
               </div>
 

@@ -45,7 +45,7 @@ export default function ContactPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -63,7 +63,7 @@ export default function ContactPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50/80 border border-forest-200/70 text-forest-800 text-xs font-medium mb-4">
               <Mail className="w-3.5 h-3.5 text-terracotta-500" />
               <span>We’d Love to Hear from You</span>
             </div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
             
             {/* Contact Details & Fast Help */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="p-6 rounded-3xl bg-ivory-50 border border-ivory-200 space-y-4">
+              <div className="p-6 rounded-2xl bg-ivory-50/80 border border-ivory-200/90 space-y-4">
                 <h2 className="font-serif text-xl font-bold text-charcoal-900">
                   Direct Inquiries
                 </h2>
@@ -115,11 +115,11 @@ export default function ContactPage() {
               </div>
 
               {/* FAQ Navigation Card */}
-              <div className="p-6 rounded-3xl bg-forest-50 border border-forest-200 text-xs text-forest-900 space-y-3">
-                <span className="font-bold uppercase tracking-wider text-[11px] text-forest-700 block">
+              <div className="p-6 rounded-2xl bg-forest-50/70 border border-forest-200/80 text-xs text-forest-900 space-y-3">
+                <span className="font-semibold text-xs text-forest-800 block">
                   Looking for Quick Answers?
                 </span>
-                <p className="leading-relaxed">
+                <p className="leading-relaxed text-forest-800/80">
                   Check our feature guides and frequently asked questions for immediate answers about AI itineraries, expense splitting, and group invitations.
                 </p>
                 <div className="space-y-1.5 pt-2">
@@ -137,7 +137,7 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-ivory-200 shadow-soft">
+            <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-ivory-200/90 shadow-soft-sm">
               {submitted ? (
                 <div className="py-12 text-center">
                   <div className="w-12 h-12 rounded-full bg-forest-100 text-forest-800 flex items-center justify-center mx-auto mb-4">
@@ -168,7 +168,7 @@ export default function ContactPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                      <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
                         Your Name
                       </label>
                       <input
@@ -182,7 +182,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                      <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
                         Your Email
                       </label>
                       <input
@@ -197,7 +197,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                    <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
                       Subject
                     </label>
                     <select
@@ -213,7 +213,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-1.5">
+                    <label className="block text-xs font-medium text-charcoal-700 mb-1.5">
                       Message
                     </label>
                     <textarea

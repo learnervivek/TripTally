@@ -348,7 +348,7 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
         <div
           role="alert"
           className={cn(
-            'p-4 rounded-2xl flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm border transition-all',
+            'p-4 rounded-xl flex items-start sm:items-center justify-between gap-3 text-xs sm:text-sm border transition-all',
             alertStatus.isOverBudget
               ? 'bg-rose-50 border-rose-200 text-rose-900'
               : 'bg-amber-50 border-amber-200 text-amber-900'
@@ -389,9 +389,9 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Budget */}
-        <Card variant="default" className="p-5 shadow-soft border border-ivory-200/90 relative overflow-hidden">
+        <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-charcoal-500 uppercase tracking-wider">
+            <span className="text-xs font-medium text-charcoal-500">
               Total Budget
             </span>
             <div className="w-8 h-8 rounded-lg bg-forest-50 text-forest-700 flex items-center justify-center">
@@ -399,22 +399,22 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold font-mono tracking-tight text-charcoal-900">
+            <span className="text-2xl font-bold font-mono tabular-nums tracking-tight text-charcoal-900">
               {kpis.hasBudget ? formatCurrency(kpis.totalBudget, currency) : 'No limit set'}
             </span>
           </div>
           <p className="text-[11px] text-charcoal-400 mt-1.5 flex items-center gap-1">
             <span>Planned Itinerary:</span>
-            <span className="font-mono font-medium text-charcoal-600">
+            <span className="font-mono tabular-nums font-medium text-charcoal-600">
               {formatCurrency(kpis.totalPlannedCost, currency)}
             </span>
           </p>
         </Card>
 
         {/* KPI 2: Total Spent */}
-        <Card variant="default" className="p-5 shadow-soft border border-ivory-200/90 relative overflow-hidden">
+        <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-charcoal-500 uppercase tracking-wider">
+            <span className="text-xs font-medium text-charcoal-500">
               Total Spent
             </span>
             <div className="w-8 h-8 rounded-lg bg-terracotta-50 text-terracotta-700 flex items-center justify-center">
@@ -422,7 +422,7 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl font-bold font-mono tracking-tight text-charcoal-900">
+            <span className="text-2xl font-bold font-mono tabular-nums tracking-tight text-charcoal-900">
               {formatCurrency(kpis.totalSpent, currency)}
             </span>
           </div>
@@ -435,14 +435,14 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
         <Card
           variant="default"
           className={cn(
-            'p-5 shadow-soft border relative overflow-hidden',
+            'p-5 shadow-soft-sm border relative overflow-hidden',
             alertStatus.isOverBudget
               ? 'border-rose-200 bg-rose-50/30'
               : 'border-ivory-200/90'
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-charcoal-500 uppercase tracking-wider">
+            <span className="text-xs font-medium text-charcoal-500">
               {alertStatus.isOverBudget ? 'Over Budget' : 'Remaining Budget'}
             </span>
             <div
@@ -463,7 +463,7 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
           <div className="mt-2">
             <span
               className={cn(
-                'text-2xl font-bold font-mono tracking-tight',
+                'text-2xl font-bold font-mono tabular-nums tracking-tight',
                 alertStatus.isOverBudget ? 'text-rose-600' : 'text-emerald-700'
               )}
             >
@@ -484,9 +484,9 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
         </Card>
 
         {/* KPI 4: Percentage Used */}
-        <Card variant="default" className="p-5 shadow-soft border border-ivory-200/90 relative overflow-hidden">
+        <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-charcoal-500 uppercase tracking-wider">
+            <span className="text-xs font-medium text-charcoal-500">
               Budget Used
             </span>
             <Badge
@@ -507,11 +507,11 @@ export function BudgetAnalytics({ trip, members = [], canEdit = false }) {
             </Badge>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-2xl font-bold font-mono tracking-tight text-charcoal-900">
+            <span className="text-2xl font-bold font-mono tabular-nums tracking-tight text-charcoal-900">
               {kpis.percentageUsed}%
             </span>
             {kpis.hasBudget && (
-              <span className="text-xs text-charcoal-400 font-medium">
+              <span className="text-xs text-charcoal-400 font-medium tabular-nums">
                 / {alertStatus.threshold}% alert
               </span>
             )}

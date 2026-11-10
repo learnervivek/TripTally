@@ -37,7 +37,7 @@ export default function AboutPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -55,7 +55,7 @@ export default function AboutPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50/80 border border-forest-200/70 text-forest-800 text-xs font-medium mb-4">
               <Compass className="w-3.5 h-3.5 text-terracotta-500" />
               <span>Our Mission &amp; Story</span>
             </div>
@@ -95,7 +95,7 @@ export default function AboutPage() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-forest-700 block mb-2">
+              <span className="text-xs font-semibold text-forest-700 block mb-2">
                 Why We Built TripTally
               </span>
               <h2 className="font-serif text-3xl font-bold text-charcoal-900 mb-4 leading-snug">
@@ -123,7 +123,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl bg-ivory-100/70 border border-ivory-200 space-y-6">
+            <div className="p-8 rounded-2xl bg-ivory-100/70 border border-ivory-200/90 space-y-6">
               <div>
                 <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-1">
                   1. Collaborative First
@@ -170,32 +170,32 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <span className="font-mono text-xs font-bold text-forest-700 block mb-1">FRONTEND</span>
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <span className="font-mono text-[11px] font-semibold text-forest-700 block mb-1">FRONTEND</span>
               <h3 className="font-serif text-base font-bold text-charcoal-900 mb-2">React 18 &amp; Vite</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Fast client-side hydration, route-based code splitting, Tailwind CSS styling, and Framer Motion micro-interactions.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <span className="font-mono text-xs font-bold text-forest-700 block mb-1">BACKEND</span>
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <span className="font-mono text-[11px] font-semibold text-forest-700 block mb-1">BACKEND</span>
               <h3 className="font-serif text-base font-bold text-charcoal-900 mb-2">Node.js &amp; Express</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Stateless JWT authentication with secure HTTP-only cookies, robust rate-limiting, and structured JSON logging.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <span className="font-mono text-xs font-bold text-forest-700 block mb-1">DATABASE</span>
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <span className="font-mono text-[11px] font-semibold text-forest-700 block mb-1">DATABASE</span>
               <h3 className="font-serif text-base font-bold text-charcoal-900 mb-2">MongoDB &amp; Mongoose</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Indexed schemas, lean queries, atomic updates, and role-based access control for trip workspaces.
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <span className="font-mono text-xs font-bold text-forest-700 block mb-1">AI ENGINE</span>
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <span className="font-mono text-[11px] font-semibold text-forest-700 block mb-1">AI ENGINE</span>
               <h3 className="font-serif text-base font-bold text-charcoal-900 mb-2">Google Gemini 3.1</h3>
               <p className="text-xs text-charcoal-600 leading-relaxed">
                 Low-latency, high-accuracy structured JSON itinerary generation tailored to destination constraints and budget.

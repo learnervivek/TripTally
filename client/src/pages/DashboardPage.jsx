@@ -114,16 +114,12 @@ export function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-ivory-200">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-charcoal-400">
-              Trip Command Center
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-forest-600" />
             <span className="text-xs text-charcoal-500 font-medium">
               {new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-charcoal-900 font-display tracking-tight">
-            Welcome back, {user?.name?.split(' ')[0] || 'Traveler'} 👋
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal-900 font-display tracking-tight">
+            Welcome back, {user?.name?.split(' ')[0] || 'Traveler'}
           </h1>
           <p className="text-xs sm:text-sm text-charcoal-500 mt-1">
             Here is your group travel overview, upcoming schedules, and shared expenses.
@@ -162,7 +158,7 @@ export function DashboardPage() {
 
       {/* 2. Error Recovery State */}
       {error && (
-        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-4 animate-fadeIn">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-4 animate-fadeIn">
           <div className="flex items-center gap-3 text-xs text-rose-800">
             <AlertCircle className="w-5 h-5 shrink-0 text-rose-600" />
             <span>{error}</span>
@@ -185,14 +181,14 @@ export function DashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           
           {/* Card 1: Upcoming Trips */}
-          <Card variant="default" className="p-5 shadow-soft hover:border-forest-400 transition-colors">
+          <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 rounded-xl">
             <div className="flex items-center justify-between text-charcoal-500 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Upcoming Trips</span>
-              <div className="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center">
+              <span className="text-xs font-medium text-charcoal-500">Upcoming Trips</span>
+              <div className="w-8 h-8 rounded-lg bg-forest-50 text-forest-700 flex items-center justify-center">
                 <Calendar className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-charcoal-900 font-display">
+            <p className="text-2xl sm:text-3xl font-bold text-charcoal-900 font-display tabular-nums">
               {summary.upcomingCount}
             </p>
             <p className="text-[11px] text-charcoal-400 mt-1">
@@ -201,14 +197,14 @@ export function DashboardPage() {
           </Card>
 
           {/* Card 2: Ongoing Adventures */}
-          <Card variant="default" className="p-5 shadow-soft hover:border-forest-400 transition-colors">
+          <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 rounded-xl">
             <div className="flex items-center justify-between text-charcoal-500 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Ongoing Now</span>
-              <div className="w-8 h-8 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center">
+              <span className="text-xs font-medium text-charcoal-500">Ongoing Now</span>
+              <div className="w-8 h-8 rounded-lg bg-terracotta-50 text-terracotta-600 flex items-center justify-center">
                 <Plane className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-charcoal-900 font-display">
+            <p className="text-2xl sm:text-3xl font-bold text-charcoal-900 font-display tabular-nums">
               {summary.ongoingCount}
             </p>
             <p className="text-[11px] text-charcoal-400 mt-1">
@@ -217,14 +213,14 @@ export function DashboardPage() {
           </Card>
 
           {/* Card 3: Planned Budget */}
-          <Card variant="default" className="p-5 shadow-soft hover:border-forest-400 transition-colors">
+          <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 rounded-xl">
             <div className="flex items-center justify-between text-charcoal-500 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Planned Budget</span>
-              <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <span className="text-xs font-medium text-charcoal-500">Planned Budget</span>
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
                 <IndianRupee className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-forest-800 font-display font-mono">
+            <p className="text-2xl sm:text-3xl font-bold text-forest-800 font-display font-mono tabular-nums">
               {formatCurrency(summary.totalBudget)}
             </p>
             <p className="text-[11px] text-charcoal-400 mt-1">
@@ -233,14 +229,14 @@ export function DashboardPage() {
           </Card>
 
           {/* Card 4: Settlements / Tallies */}
-          <Card variant="default" className="p-5 shadow-soft hover:border-forest-400 transition-colors">
+          <Card variant="default" className="p-5 shadow-soft-sm border border-ivory-200/90 rounded-xl">
             <div className="flex items-center justify-between text-charcoal-500 mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider">Pending Settlements</span>
-              <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+              <span className="text-xs font-medium text-charcoal-500">Pending Settlements</span>
+              <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
                 <Receipt className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-charcoal-900 font-display">
+            <p className="text-2xl sm:text-3xl font-bold text-charcoal-900 font-display tabular-nums">
               {summary.pendingSettlementsCount}
             </p>
             <p className="text-[11px] text-charcoal-400 mt-1">
@@ -252,7 +248,7 @@ export function DashboardPage() {
 
       {/* Pending Invitations Status Banner */}
       {!loading && summary.pendingInvitationsCount > 0 && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-forest-800 to-forest-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-soft">
+        <div className="p-4 rounded-xl bg-forest-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-forest-800 shadow-soft">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-forest-700/80 border border-forest-600 flex items-center justify-center shrink-0">
               <Mail className="w-5 h-5 text-terracotta-400" />

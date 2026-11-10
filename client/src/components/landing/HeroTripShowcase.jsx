@@ -23,7 +23,7 @@ import { formatINR } from '../../utils/currency';
 const SAMPLE_CIRCUITS = [
   {
     id: 'manali',
-    chipLabel: '🏔️ Manali Snow Trail',
+    chipLabel: 'Manali Snow Trail',
     name: 'Manali & Solang Valley Expedition',
     region: 'Himachal Pradesh, India',
     tag: 'Snow Slopes & High Passes',
@@ -78,7 +78,7 @@ const SAMPLE_CIRCUITS = [
   },
   {
     id: 'goa',
-    chipLabel: '🏖️ South Goa Coastal',
+    chipLabel: 'South Goa Coastal',
     name: 'South Goa Sunsets & Heritage Shacks',
     region: 'Goa, India',
     tag: 'Secluded Beaches & Shacks',
@@ -133,7 +133,7 @@ const SAMPLE_CIRCUITS = [
   },
   {
     id: 'kashmir',
-    chipLabel: '❄️ Kashmir & Gulmarg',
+    chipLabel: 'Kashmir & Gulmarg',
     name: 'Srinagar Dal Lake & Gulmarg Ski Trail',
     region: 'Jammu & Kashmir, India',
     tag: 'Paradise on Earth',
@@ -188,7 +188,7 @@ const SAMPLE_CIRCUITS = [
   },
   {
     id: 'jaipur',
-    chipLabel: '🏰 Royal Jaipur & Forts',
+    chipLabel: 'Royal Jaipur & Forts',
     name: 'Jaipur Heritage Palaces & Bazaar Trails',
     region: 'Rajasthan, India',
     tag: 'Forts, Palaces & Desert Twilight',
@@ -374,7 +374,10 @@ export function HeroTripShowcase({ onPlanTripClick }) {
                 : 'text-charcoal-600 hover:text-charcoal-900'
             }`}
           >
-            🗺️ Timeline
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-3 h-3 text-forest-700" />
+              Timeline
+            </span>
           </button>
           <button
             onClick={() => setActiveTab('ledger')}
@@ -384,7 +387,10 @@ export function HeroTripShowcase({ onPlanTripClick }) {
                 : 'text-charcoal-600 hover:text-charcoal-900'
             }`}
           >
-            💰 Split Ledger & UPI
+            <span className="inline-flex items-center gap-1.5">
+              <IndianRupee className="w-3 h-3 text-forest-700" />
+              Split Ledger &amp; UPI
+            </span>
           </button>
         </div>
       </div>

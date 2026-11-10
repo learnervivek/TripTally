@@ -236,13 +236,13 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
         {/* Top Summary Stats */}
         <div className="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Total Spent vs Budget */}
-          <div className="p-4 rounded-2xl bg-ivory-100/80 border border-ivory-200 space-y-2">
-            <span className="text-xs font-semibold text-charcoal-500">Total Spent</span>
+          <div className="p-4 rounded-xl bg-ivory-100/80 border border-ivory-200/90 space-y-2">
+            <span className="text-xs font-medium text-charcoal-500">Total Spent</span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-bold text-forest-800 font-mono">
+              <span className="text-2xl font-bold text-forest-800 font-mono tabular-nums">
                 {formatCurrency(totalSpentMajor)}
               </span>
-              <span className="text-xs text-charcoal-500 font-mono">
+              <span className="text-xs text-charcoal-500 font-mono tabular-nums">
                 Budget: {formatCurrency(targetBudget)}
               </span>
             </div>
@@ -259,9 +259,9 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
           </div>
 
           {/* Settled Payments */}
-          <div className="p-4 rounded-2xl bg-ivory-100/80 border border-ivory-200 space-y-1">
-            <span className="text-xs font-semibold text-charcoal-500">Total Settled Up</span>
-            <p className="text-2xl font-bold text-charcoal-900 font-mono">
+          <div className="p-4 rounded-xl bg-ivory-100/80 border border-ivory-200/90 space-y-1">
+            <span className="text-xs font-medium text-charcoal-500">Total Settled Up</span>
+            <p className="text-2xl font-bold text-charcoal-900 font-mono tabular-nums">
               {formatCurrency(totalSettledMajor)}
             </p>
             <p className="text-[11px] text-charcoal-500">
@@ -270,12 +270,12 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
           </div>
 
           {/* User's Net Status */}
-          <div className="p-4 rounded-2xl bg-ivory-100/80 border border-ivory-200 space-y-1">
-            <span className="text-xs font-semibold text-charcoal-500">Your Current Balance</span>
+          <div className="p-4 rounded-xl bg-ivory-100/80 border border-ivory-200/90 space-y-1">
+            <span className="text-xs font-medium text-charcoal-500">Your Current Balance</span>
             {currentUserLedger ? (
               <div>
                 <p
-                  className={`text-2xl font-bold font-mono ${
+                  className={`text-2xl font-bold font-mono tabular-nums ${
                     currentUserLedger.netBalance > 0
                       ? 'text-emerald-700'
                       : currentUserLedger.netBalance < 0
@@ -298,7 +298,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                 </p>
               </div>
             ) : (
-              <p className="text-sm font-bold text-charcoal-600">₹0</p>
+              <p className="text-sm font-semibold text-charcoal-600 tabular-nums">₹0</p>
             )}
           </div>
         </div>
@@ -325,10 +325,10 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                 return (
                   <div
                     key={ledger.user._id}
-                    className="flex items-center justify-between p-3 rounded-2xl bg-ivory-50 border border-ivory-200"
+                    className="flex items-center justify-between p-3 rounded-xl bg-ivory-50/80 border border-ivory-200/90"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-xl bg-forest-700 text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="w-9 h-9 rounded-lg bg-forest-700 text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
                         {ledger.user.avatar ? (
                           <img src={ledger.user.avatar} alt={ledger.user.name} className="w-full h-full object-cover" />
                         ) : (
@@ -347,7 +347,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
 
                     <div className="text-right shrink-0">
                       <span
-                        className={`text-sm font-bold font-mono ${
+                        className={`text-sm font-bold font-mono tabular-nums ${
                           isPositive
                             ? 'text-emerald-700'
                             : isNegative
@@ -379,7 +379,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
             </CardHeader>
             <CardContent className="p-4 space-y-2.5">
               {balances?.suggestedSettlements?.length === 0 ? (
-                <div className="p-6 text-center rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs text-emerald-800 space-y-1">
+                <div className="p-6 text-center rounded-xl bg-emerald-50/60 border border-emerald-200 text-xs text-emerald-800 space-y-1">
                   <Check className="w-5 h-5 mx-auto text-emerald-600 mb-1" />
                   <p className="font-bold">Everyone is all settled up!</p>
                   <p className="text-[11px] text-emerald-600">No outstanding debts remain between companions.</p>
@@ -388,7 +388,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                 balances?.suggestedSettlements?.map((s, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-2xl bg-white border border-ivory-300 flex items-center justify-between gap-2 shadow-soft-xs"
+                    className="p-3 rounded-xl bg-white border border-ivory-200/90 flex items-center justify-between gap-2 shadow-soft-xs"
                   >
                     <div className="min-w-0 text-xs">
                       <div className="flex items-center gap-1.5 font-bold text-charcoal-900">
@@ -396,7 +396,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                         <ArrowRight className="w-3.5 h-3.5 text-charcoal-400 shrink-0" />
                         <span className="truncate">{s.to.name}</span>
                       </div>
-                      <span className="font-mono font-bold text-terracotta-600 text-xs">
+                      <span className="font-mono tabular-nums font-semibold text-terracotta-700 text-xs">
                         {formatCurrency(s.amount / 100)}
                       </span>
                     </div>
@@ -433,17 +433,17 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
       </div>
 
       {/* 3. Sub-Tab Switcher & Filter Toolbar */}
-      <div className="p-4 rounded-3xl bg-white border border-ivory-300 shadow-soft space-y-4">
+      <div className="p-4 rounded-2xl bg-white border border-ivory-300 shadow-soft-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-ivory-200">
           
           {/* Sub-tab pills */}
-          <div className="flex items-center gap-2 p-1 rounded-2xl bg-ivory-200/80 border border-ivory-300 w-fit">
+          <div className="flex items-center gap-2 p-1 rounded-xl bg-ivory-100 border border-ivory-200/90 w-fit">
             <button
               type="button"
               onClick={() => setActiveSubTab('expenses')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeSubTab === 'expenses'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
@@ -455,9 +455,9 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
               type="button"
               data-testid="settlements-tab"
               onClick={() => setActiveSubTab('settlements')}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeSubTab === 'settlements'
-                  ? 'bg-white text-forest-900 shadow-soft-sm'
+                  ? 'bg-white text-forest-900 shadow-soft-xs'
                   : 'text-charcoal-600 hover:text-charcoal-900'
               }`}
             >
@@ -549,7 +549,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                 onAction={canEdit ? () => setExpenseModalOpen(true) : undefined}
               />
             ) : (
-              <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-2xl overflow-hidden">
+              <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-xl overflow-hidden">
                 {filteredExpenses.map((exp) => {
                   const catConfig = CATEGORY_MAP[exp.category] || CATEGORY_MAP.other;
                   const canModify =
@@ -565,7 +565,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                     >
                       <div className="flex items-start gap-3 min-w-0">
                         <span
-                          className={`px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider shrink-0 border ${catConfig.color}`}
+                          className={`px-2.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider shrink-0 border ${catConfig.color}`}
                         >
                           {catConfig.label}
                         </span>
@@ -599,7 +599,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                           </a>
                         )}
 
-                        <span className="font-mono font-bold text-base text-charcoal-900">
+                        <span className="font-mono tabular-nums font-semibold text-base text-charcoal-900">
                           {formatCurrency(exp.amount / 100)}
                         </span>
 
@@ -643,7 +643,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
               <button
                 type="button"
                 onClick={() => setSettlementsViewMode('settlements')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   settlementsViewMode === 'settlements'
                     ? 'bg-forest-600 text-white shadow-soft-sm'
                     : 'text-charcoal-600 hover:text-charcoal-900 hover:bg-ivory-100'
@@ -654,7 +654,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
               <button
                 type="button"
                 onClick={() => setSettlementsViewMode('payments')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
                   settlementsViewMode === 'payments'
                     ? 'bg-forest-600 text-white shadow-soft-sm'
                     : 'text-charcoal-600 hover:text-charcoal-900 hover:bg-ivory-100'
@@ -675,7 +675,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                   onAction={canEdit ? () => setSettlementModalOpen(true) : undefined}
                 />
               ) : (
-                <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-2xl overflow-hidden">
+                <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-xl overflow-hidden">
                   {settlements.map((set) => {
                     const canModify =
                       canEdit &&
@@ -719,7 +719,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                         </div>
 
                         <div className="flex items-center gap-3 shrink-0">
-                          <span className={`font-mono font-bold text-sm ${isPending ? 'text-charcoal-600' : 'text-emerald-700'}`}>
+                          <span className={`font-mono tabular-nums font-semibold text-sm ${isPending ? 'text-charcoal-600' : 'text-emerald-700'}`}>
                             {formatCurrency(set.amount / 100)}
                           </span>
 
@@ -768,7 +768,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                   description="When members initiate online payments via Razorpay test mode, transaction orders, signatures, and timestamps will be logged here."
                 />
               ) : (
-                <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-2xl overflow-hidden text-xs">
+                <div className="divide-y divide-ivory-200 border border-ivory-200 rounded-xl overflow-hidden text-xs">
                   {payments.map((p) => {
                     const isPaid = p.status === 'paid';
                     const isFailed = p.status === 'failed';
@@ -796,7 +796,7 @@ export function ExpenseManager({ trip, members = [], canEdit = false }) {
                         </div>
 
                         <div className="text-right shrink-0">
-                          <p className="font-mono font-bold text-sm text-charcoal-900">
+                          <p className="font-mono tabular-nums font-semibold text-sm text-charcoal-900">
                             {formatCurrency(p.amount / 100)}
                           </p>
                           <span className="text-[10px] text-charcoal-400">

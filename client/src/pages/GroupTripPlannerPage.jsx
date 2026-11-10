@@ -13,6 +13,7 @@ import {
   HelpCircle,
   Smartphone,
   Check,
+  X,
 } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import { PAGE_SEO, getSoftwareApplicationSchema } from '../data/seoData';
@@ -61,7 +62,7 @@ export default function GroupTripPlannerPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -79,7 +80,7 @@ export default function GroupTripPlannerPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50/80 border border-forest-200/70 text-forest-800 text-xs font-medium mb-4">
               <Users className="w-3.5 h-3.5 text-forest-700" />
               <span>Built for Friend Circles & Groups</span>
             </div>
@@ -134,24 +135,24 @@ export default function GroupTripPlannerPage() {
             {painPoints.map((pt, i) => (
               <div
                 key={i}
-                className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-2xl bg-ivory-50 border border-ivory-200"
+                className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5 rounded-xl bg-ivory-50/80 border border-ivory-200/90"
               >
                 <div className="flex items-start gap-3">
-                  <span className="w-6 h-6 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                    ✕
+                  <span className="w-6 h-6 rounded-md bg-red-50 text-red-600 border border-red-200/60 flex items-center justify-center shrink-0 mt-0.5">
+                    <X className="w-3.5 h-3.5" />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold text-red-700 uppercase tracking-wider block">Without TripTally</span>
+                    <span className="text-[11px] font-semibold text-red-700 block">Without TripTally</span>
                     <p className="text-xs text-charcoal-600 mt-1 leading-relaxed">{pt.before}</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 border-t md:border-t-0 md:border-l border-ivory-200 pt-3 md:pt-0 md:pl-4">
-                  <span className="w-6 h-6 rounded-full bg-emerald-100 text-forest-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                    ✓
+                <div className="flex items-start gap-3 border-t md:border-t-0 md:border-l border-ivory-200/80 pt-3 md:pt-0 md:pl-4">
+                  <span className="w-6 h-6 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5" />
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold text-forest-700 uppercase tracking-wider block">With TripTally Workspace</span>
+                    <span className="text-[11px] font-semibold text-forest-700 block">With TripTally Workspace</span>
                     <p className="text-xs text-charcoal-800 font-medium mt-1 leading-relaxed">{pt.after}</p>
                   </div>
                 </div>
@@ -167,8 +168,8 @@ export default function GroupTripPlannerPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
                 <Share2 className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-xl font-bold text-charcoal-900 mb-2">1-Click WhatsApp Invites</h3>
@@ -185,8 +186,8 @@ export default function GroupTripPlannerPage() {
               </ul>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-xl font-bold text-charcoal-900 mb-2">Granular Role Permissions</h3>
@@ -206,8 +207,8 @@ export default function GroupTripPlannerPage() {
               </ul>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
                 <Luggage className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-xl font-bold text-charcoal-900 mb-2">Shared Packing Checklist</h3>

@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Navigation,
   Share2,
+  Sun,
 } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import { DESTINATIONS } from '../data/destinationsData';
@@ -179,7 +180,7 @@ export default function DestinationDetailPage() {
 
             {/* Hero Image */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden shadow-soft-xl border border-ivory-200 relative h-72 sm:h-96">
+              <div className="rounded-2xl overflow-hidden shadow-soft border border-ivory-200 relative h-72 sm:h-96">
                 <img
                   src={destination.heroImage}
                   alt={destination.heroAlt}
@@ -222,7 +223,7 @@ export default function DestinationDetailPage() {
                 {destination.itineraryDays.map((day) => (
                   <div
                     key={day.day}
-                    className="p-6 rounded-3xl bg-white border border-ivory-200/90 shadow-soft"
+                    className="p-6 rounded-2xl bg-white border border-ivory-200/90 shadow-soft-sm"
                   >
                     <div className="flex items-center gap-3 mb-4 pb-3 border-b border-ivory-200">
                       <span className="px-3 py-1 rounded-full bg-forest-800 text-ivory-50 font-mono text-xs font-bold">
@@ -275,7 +276,7 @@ export default function DestinationDetailPage() {
             <div className="lg:col-span-4 space-y-6 sticky top-24">
               
               {/* Budget Breakdown Card */}
-              <div className="bg-white p-6 rounded-3xl border border-ivory-200/90 shadow-soft">
+              <div className="bg-white p-6 rounded-2xl border border-ivory-200/90 shadow-soft-sm">
                 <div className="flex items-center gap-2 mb-4">
                   <IndianRupee className="w-5 h-5 text-forest-700" />
                   <h3 className="font-serif text-lg font-bold text-charcoal-900">
@@ -288,7 +289,7 @@ export default function DestinationDetailPage() {
                     <div key={b.category} className="p-3 rounded-xl bg-ivory-50 border border-ivory-200 text-xs">
                       <div className="flex justify-between font-medium text-charcoal-800 mb-1">
                         <span>{b.category}</span>
-                        <strong className="font-mono text-charcoal-900">{formatINR(b.amount)}</strong>
+                        <strong className="font-mono tabular-nums text-charcoal-900">{formatINR(b.amount)}</strong>
                       </div>
                       <div className="w-full h-1.5 rounded-full bg-ivory-200 overflow-hidden">
                         <div
@@ -303,7 +304,7 @@ export default function DestinationDetailPage() {
                 <div className="p-4 rounded-xl bg-forest-50 border border-forest-200 text-xs mb-6">
                   <div className="flex justify-between font-bold text-forest-900 mb-1">
                     <span>Total Group Estimate:</span>
-                    <span className="font-mono text-sm">{formatINR(destination.estBudget)}</span>
+                    <span className="font-mono tabular-nums text-sm">{formatINR(destination.estBudget)}</span>
                   </div>
                   <span className="text-forest-700 text-[11px] block">
                     Based on {destination.recommendedTravelers}
@@ -331,8 +332,11 @@ export default function DestinationDetailPage() {
               </div>
 
               {/* Best Season Card */}
-              <div className="bg-ivory-100/70 p-5 rounded-2xl border border-ivory-200 text-xs text-charcoal-700">
-                <span className="font-bold text-charcoal-900 block mb-1">🌤️ Best Time to Visit:</span>
+              <div className="bg-ivory-100/70 p-5 rounded-xl border border-ivory-200 text-xs text-charcoal-700">
+                <span className="font-semibold text-charcoal-900 flex items-center gap-1.5 mb-1">
+                  <Sun className="w-3.5 h-3.5 text-amber-600" />
+                  Best Time to Visit:
+                </span>
                 <p className="leading-relaxed">{destination.bestTimeToVisit}</p>
               </div>
 

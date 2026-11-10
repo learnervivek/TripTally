@@ -162,7 +162,7 @@ export default function FeaturesPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Breadcrumbs */}
@@ -232,7 +232,7 @@ export default function FeaturesPage() {
                 <div
                   key={feat.id}
                   id={feat.anchor}
-                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-10 rounded-3xl bg-white border border-ivory-200/90 shadow-soft ${
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-10 rounded-2xl bg-white border border-ivory-200/90 shadow-soft-sm ${
                     isEven ? 'lg:flex-row-reverse' : ''
                   }`}
                 >
@@ -275,13 +275,11 @@ export default function FeaturesPage() {
                   </div>
 
                   <div className={`lg:col-span-5 ${isEven ? 'lg:order-1' : ''}`}>
-                    <div className="p-6 rounded-2xl bg-ivory-100/70 border border-ivory-200 flex flex-col justify-center min-h-[260px] relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-40 h-40 bg-forest-200/30 blur-2xl rounded-full pointer-events-none" />
-                      
+                    <div className="p-6 rounded-xl bg-ivory-100/70 border border-ivory-200 flex flex-col justify-center min-h-[260px] relative overflow-hidden">
                       <div className="flex items-center gap-3 mb-4">
-                        <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                        <span className="text-xs font-mono font-semibold uppercase tracking-wider text-charcoal-500">
-                          TripTally Live Module
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                        <span className="text-xs font-medium text-charcoal-600">
+                          TripTally Core Capability
                         </span>
                       </div>
 

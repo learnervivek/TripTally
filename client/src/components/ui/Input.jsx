@@ -25,7 +25,7 @@ export const Input = React.forwardRef(({
       {label && (
         <label
           htmlFor={inputId}
-          className="text-xs font-semibold uppercase tracking-wider text-charcoal-700 select-none flex items-center justify-between"
+          className="text-xs font-medium text-charcoal-700 select-none flex items-center justify-between"
         >
           <span>
             {label}

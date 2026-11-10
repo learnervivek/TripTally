@@ -80,7 +80,7 @@ export default function TravelExpenseSplitterPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -98,7 +98,7 @@ export default function TravelExpenseSplitterPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50/80 border border-forest-200/70 text-forest-800 text-xs font-medium mb-4">
               <Split className="w-3.5 h-3.5 text-terracotta-500" />
               <span>100% in Indian Rupees (₹)</span>
             </div>
@@ -138,7 +138,7 @@ export default function TravelExpenseSplitterPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-wider text-forest-700 block mb-1">
+            <span className="text-xs font-semibold text-forest-700 block mb-1">
               Mathematical Debt Simplification
             </span>
             <h2 className="font-serif text-3xl font-bold text-charcoal-900 mb-2">
@@ -152,12 +152,12 @@ export default function TravelExpenseSplitterPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left: Raw Expenses Logged */}
-            <div className="lg:col-span-6 bg-ivory-50 p-6 rounded-2xl border border-ivory-200">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-ivory-200">
+            <div className="lg:col-span-6 bg-ivory-50/80 p-6 rounded-xl border border-ivory-200/90">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-ivory-200/80">
                 <h3 className="font-serif text-base font-bold text-charcoal-900">
                   Logged Expenses
                 </h3>
-                <span className="text-xs font-bold text-forest-800 font-mono">
+                <span className="text-xs font-semibold text-forest-800 tabular-nums">
                   Total: {formatINR(sampleCalculation.totalSpend)}
                 </span>
               </div>
@@ -166,27 +166,27 @@ export default function TravelExpenseSplitterPage() {
                 {sampleCalculation.expenses.map((e) => (
                   <div
                     key={e.item}
-                    className="flex items-center justify-between text-xs p-3 rounded-xl bg-white border border-ivory-200"
+                    className="flex items-center justify-between text-xs p-3 rounded-lg bg-white border border-ivory-200/80"
                   >
                     <div>
                       <strong className="text-charcoal-900 block">{e.item}</strong>
                       <span className="text-charcoal-500">Paid by {e.payer}</span>
                     </div>
-                    <span className="font-mono font-bold text-charcoal-900">
+                    <span className="tabular-nums font-semibold text-charcoal-900">
                       {formatINR(e.amount)}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="p-3 rounded-xl bg-forest-50 border border-forest-200 text-xs text-forest-800">
-                Fair Share per Member: <strong>{formatINR(sampleCalculation.perPerson)}</strong>
+              <div className="p-3 rounded-lg bg-forest-50/80 border border-forest-200/70 text-xs text-forest-800">
+                Fair Share per Member: <strong className="tabular-nums">{formatINR(sampleCalculation.perPerson)}</strong>
               </div>
             </div>
 
             {/* Right: Net Settlement Transfers */}
-            <div className="lg:col-span-6 bg-white p-6 rounded-2xl border-2 border-forest-600/30 shadow-soft">
-              <div className="flex items-center justify-between mb-4 pb-3 border-b border-ivory-200">
+            <div className="lg:col-span-6 bg-white p-6 rounded-xl border border-forest-600/30 shadow-soft-sm">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-ivory-200/80">
                 <div className="flex items-center gap-2">
                   <Badge variant="forest">Optimized Settlement</Badge>
                 </div>
@@ -199,30 +199,30 @@ export default function TravelExpenseSplitterPage() {
                 Instead of 6 confusing cross-payments, TripTally collapses the balances so everyone is square with zero leftover debt:
               </p>
 
-              <div className="space-y-4 mb-6">
+              <div className="space-y-3 mb-6">
                 {sampleCalculation.transfers.map((t, i) => (
                   <div
                     key={i}
-                    className="p-4 rounded-xl bg-ivory-100/70 border border-ivory-200 flex items-center justify-between"
+                    className="p-3.5 rounded-lg bg-ivory-100/60 border border-ivory-200/80 flex items-center justify-between"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-forest-600 text-ivory-50 flex items-center justify-center font-bold text-xs">
                         ₹
                       </div>
                       <div className="text-xs">
-                        <span className="font-bold text-charcoal-900">{t.from}</span>
+                        <span className="font-semibold text-charcoal-900">{t.from}</span>
                         <span className="text-charcoal-500"> pays </span>
-                        <span className="font-bold text-charcoal-900">{t.to}</span>
+                        <span className="font-semibold text-charcoal-900">{t.to}</span>
                       </div>
                     </div>
-                    <span className="font-mono text-sm font-bold text-forest-700">
+                    <span className="tabular-nums text-sm font-semibold text-forest-800">
                       {formatINR(t.amount)}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-charcoal-500 pt-2 border-t border-ivory-200">
+              <div className="flex items-center gap-2 text-xs text-charcoal-500 pt-2 border-t border-ivory-200/80">
                 <Smartphone className="w-4 h-4 text-forest-600" />
                 <span>Compatible with GPay, PhonePe, Paytm &amp; UPI</span>
               </div>
@@ -238,8 +238,8 @@ export default function TravelExpenseSplitterPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
                 <Receipt className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">
@@ -250,8 +250,8 @@ export default function TravelExpenseSplitterPage() {
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
                 <Split className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">
@@ -262,8 +262,8 @@ export default function TravelExpenseSplitterPage() {
               </p>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-ivory-200 shadow-soft">
-              <div className="w-10 h-10 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
+            <div className="bg-white p-6 rounded-xl border border-ivory-200/90 shadow-soft-sm hover:border-ivory-300 transition-colors">
+              <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-4">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">
@@ -294,7 +294,7 @@ export default function TravelExpenseSplitterPage() {
             {splitterFaqs.map((faq, idx) => (
               <div
                 key={faq.question}
-                className="rounded-2xl border border-ivory-200/90 overflow-hidden bg-ivory-50/50"
+                className="rounded-xl border border-ivory-200/90 overflow-hidden bg-ivory-50/50"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}

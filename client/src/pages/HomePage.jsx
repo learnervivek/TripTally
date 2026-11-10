@@ -445,12 +445,7 @@ export default function HomePage() {
       />
       
       {/* ---------------- 1. Hero Section: Collaborative India Trip Planner ---------------- */}
-      <section className="relative pt-4 pb-10 lg:pt-6 lg:pb-14 overflow-hidden border-b border-ivory-200/70">
-        
-        {/* Subtle Decorative Background Glows */}
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[850px] h-[450px] bg-gradient-to-tr from-forest-100/35 via-terracotta-100/20 to-transparent blur-3xl pointer-events-none rounded-full" />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-forest-200/20 blur-3xl rounded-full pointer-events-none" />
-
+      <section className="relative pt-6 pb-12 lg:pt-10 lg:pb-16 overflow-hidden border-b border-ivory-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
             
@@ -462,8 +457,8 @@ export default function HomePage() {
               className="lg:col-span-5 flex flex-col items-start z-10 text-left"
             >
               {/* Small Subtle Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200/80 text-forest-800 text-xs font-semibold mb-3.5 shadow-soft-sm">
-                <Sparkles className="w-3.5 h-3.5 text-terracotta-500 animate-spin-slow" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200/80 text-forest-800 text-xs font-medium mb-3.5 shadow-soft-sm">
+                <Sparkles className="w-3.5 h-3.5 text-forest-700" />
                 <span>AI-Powered Travel Planner</span>
               </div>
 
@@ -566,7 +561,7 @@ export default function HomePage() {
             {popularDestinations.map((dest) => (
               <div
                 key={dest.id}
-                className="group bg-white rounded-2xl border border-ivory-200 overflow-hidden shadow-soft hover:shadow-soft-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                className="group bg-white rounded-xl border border-ivory-200 overflow-hidden shadow-soft-sm hover:shadow-soft hover:border-ivory-300 transition-all duration-300 flex flex-col"
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
@@ -608,7 +603,7 @@ export default function HomePage() {
                         {dest.duration}
                       </span>
                       <div className="text-right">
-                        <span className="font-bold text-forest-800 text-sm">
+                        <span className="font-bold font-mono tabular-nums text-forest-800 text-sm">
                           {formatINR(dest.estBudget)}
                         </span>
                         <span className="text-[10px] text-charcoal-400 block">Est. budget</span>
@@ -642,8 +637,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-terracotta-500" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-medium mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-forest-700" />
               <span>Integrated Platform Capabilities</span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-charcoal-900 mb-4 leading-tight">
@@ -655,69 +650,131 @@ export default function HomePage() {
             <div className="mt-3">
               <Link
                 to="/features"
-                className="text-xs font-bold text-forest-700 hover:text-forest-900 inline-flex items-center gap-1 transition-colors"
+                className="text-xs font-semibold text-forest-700 hover:text-forest-900 inline-flex items-center gap-1 transition-colors"
               >
                 Explore Full Platform Capabilities &amp; Tools <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {integratedFeatures.map((feat) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={feat.id}
-                  className="bg-white rounded-2xl p-5 sm:p-6 border border-ivory-200/90 shadow-soft hover:shadow-soft-lg hover:border-forest-600/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-                  onClick={() => {
-                    if (feat.link.startsWith('/features') || feat.link.startsWith('/ai-itinerary-generator') || feat.link.startsWith('/group-trip-planner') || feat.link.startsWith('/travel-expense-splitter') || feat.link.startsWith('/travel-budget-planner')) {
-                      navigate(feat.link);
-                    } else if (feat.link === '/ai-trip-planner') {
-                      if (isAuthenticated) {
-                        navigate('/ai-trip-planner');
-                      } else {
-                        handleOpenAuth('register');
-                      }
-                    } else {
-                      if (isAuthenticated) {
+          {/* Primary 2-Column Spotlight Capabilities */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            {integratedFeatures
+              .filter((f) => f.id === 'ai-itinerary' || f.id === 'expense-splitting')
+              .map((feat) => {
+                const Icon = feat.icon;
+                const isAI = feat.id === 'ai-itinerary';
+                return (
+                  <div
+                    key={feat.id}
+                    className={`rounded-2xl p-6 sm:p-8 border transition-all duration-300 flex flex-col justify-between cursor-pointer ${
+                      isAI
+                        ? 'bg-forest-900 text-ivory-50 border-forest-800 shadow-soft hover:border-forest-700'
+                        : 'bg-white text-charcoal-900 border-ivory-300/80 shadow-soft hover:border-forest-600/30'
+                    }`}
+                    onClick={() => {
+                      if (feat.link.startsWith('/features') || feat.link.startsWith('/ai-itinerary-generator') || feat.link.startsWith('/travel-expense-splitter')) {
                         navigate(feat.link);
                       } else {
                         handleOpenAuth('register');
                       }
-                    }
-                  }}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="w-11 h-11 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 group-hover:scale-105 transition-transform">
-                        <Icon className="w-5 h-5" />
+                    }}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-6">
+                        <div
+                          className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                            isAI
+                              ? 'bg-forest-800 text-emerald-300 border border-forest-700'
+                              : 'bg-forest-50 text-forest-700 border border-forest-100'
+                          }`}
+                        >
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <span
+                          className={`text-xs px-2.5 py-1 rounded-md font-medium ${
+                            isAI
+                              ? 'bg-forest-800/80 text-emerald-300 border border-forest-700'
+                              : 'bg-terracotta-50 text-terracotta-700 border border-terracotta-200/60'
+                          }`}
+                        >
+                          {feat.tag}
+                        </span>
                       </div>
-                      <Badge variant={feat.tagVariant} size="sm">
-                        {feat.tag}
-                      </Badge>
+
+                      <h3 className={`font-serif text-2xl font-bold mb-3 ${isAI ? 'text-ivory-100' : 'text-charcoal-900'}`}>
+                        {feat.title}
+                      </h3>
+
+                      <p className={`text-sm leading-relaxed mb-6 ${isAI ? 'text-forest-100/80' : 'text-charcoal-600'}`}>
+                        {feat.description}
+                      </p>
                     </div>
 
-                    <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2 leading-snug">
-                      {feat.title}
-                    </h3>
-                    
-                    <p className="text-xs text-charcoal-600 leading-relaxed mb-4">
-                      {feat.description}
-                    </p>
+                    <div className={`pt-4 border-t flex items-center justify-between text-xs font-semibold ${isAI ? 'border-forest-800 text-emerald-300' : 'border-ivory-200 text-forest-700'}`}>
+                      <span className="flex items-center gap-1.5 group-hover:gap-2 transition-all">
+                        {feat.actionText} <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                      <span className={`text-[11px] font-medium ${isAI ? 'text-forest-300' : 'text-charcoal-400'}`}>
+                        {feat.category}
+                      </span>
+                    </div>
                   </div>
+                );
+              })}
+          </div>
 
-                  <div className="pt-3 border-t border-ivory-200/70 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-forest-700 group-hover:text-forest-900 transition-colors flex items-center gap-1">
-                      {feat.actionText}
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                    <span className="text-[10px] text-charcoal-400 font-medium">
-                      {feat.category}
-                    </span>
+          {/* Supporting 6 Capabilities Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {integratedFeatures
+              .filter((f) => f.id !== 'ai-itinerary' && f.id !== 'expense-splitting')
+              .map((feat) => {
+                const Icon = feat.icon;
+                return (
+                  <div
+                    key={feat.id}
+                    className="bg-white rounded-xl p-5 border border-ivory-200/90 shadow-soft-sm hover:shadow-soft hover:border-ivory-300 transition-all duration-200 flex flex-col justify-between cursor-pointer group"
+                    onClick={() => {
+                      if (feat.link.startsWith('/features') || feat.link.startsWith('/group-trip-planner') || feat.link.startsWith('/travel-budget-planner')) {
+                        navigate(feat.link);
+                      } else if (isAuthenticated) {
+                        navigate(feat.link);
+                      } else {
+                        handleOpenAuth('register');
+                      }
+                    }}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <div className="w-9 h-9 rounded-lg bg-forest-50 border border-forest-100/70 flex items-center justify-center text-forest-700">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="text-[11px] font-medium text-charcoal-500 bg-ivory-100 px-2 py-0.5 rounded-md border border-ivory-200">
+                          {feat.tag}
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif text-base font-bold text-charcoal-900 mb-1.5 leading-snug">
+                        {feat.title}
+                      </h3>
+                      
+                      <p className="text-xs text-charcoal-600 leading-relaxed mb-4">
+                        {feat.description}
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-ivory-100 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-forest-700 group-hover:text-forest-900 transition-colors flex items-center gap-1">
+                        {feat.actionText}
+                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                      <span className="text-[10px] text-charcoal-400 font-medium">
+                        {feat.category}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
           </div>
 
         </div>
@@ -827,20 +884,22 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {howItWorksSteps.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            {howItWorksSteps.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.step}
-                  className="bg-white rounded-2xl p-6 border border-ivory-200 shadow-soft hover:shadow-soft-lg hover:-translate-y-1 transition-all duration-300 relative flex flex-col justify-between"
+                  className="bg-white rounded-xl p-6 border border-ivory-200/90 shadow-soft-sm relative flex flex-col justify-between"
                 >
                   <div>
-                    <span className="font-mono text-xs font-bold text-terracotta-600 mb-3 block">
-                      STEP {item.step}
-                    </span>
-                    <div className="w-11 h-11 rounded-xl bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700 mb-3">
-                      <Icon className="w-5 h-5" />
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-xs font-bold text-terracotta-600 px-2 py-0.5 rounded-md bg-terracotta-50 border border-terracotta-200/50">
+                        {item.step}
+                      </span>
+                      <div className="w-10 h-10 rounded-lg bg-forest-50 border border-forest-100 flex items-center justify-center text-forest-700">
+                        <Icon className="w-4 h-4" />
+                      </div>
                     </div>
                     <h3 className="font-serif text-base font-bold text-charcoal-900 mb-2">
                       {item.title}
@@ -875,7 +934,7 @@ export default function HomePage() {
           </div>
 
           {/* Embedded Interactive ProductPreview Component with Indian Manali Data */}
-          <div className="bg-white rounded-3xl border border-ivory-200/90 shadow-soft-xl p-3 sm:p-6">
+          <div className="bg-white rounded-2xl border border-ivory-300/80 shadow-soft p-3 sm:p-6">
             <ProductPreview />
           </div>
 
@@ -934,10 +993,7 @@ export default function HomePage() {
       <section className="py-20 bg-ivory-50 relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <div className="rounded-3xl bg-forest-900 text-ivory-50 p-8 sm:p-14 text-center relative overflow-hidden shadow-soft-xl border border-forest-800">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-forest-700/20 blur-3xl rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-terracotta-500/10 blur-3xl rounded-full pointer-events-none" />
-
+          <div className="rounded-2xl bg-forest-900 text-ivory-50 p-8 sm:p-14 text-center relative overflow-hidden shadow-soft-xl border border-forest-800">
             <div className="max-w-2xl mx-auto relative z-10">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-800/80 border border-forest-700 text-forest-200 text-xs font-semibold mb-6">
                 <Globe2 className="w-3.5 h-3.5 text-terracotta-400" />

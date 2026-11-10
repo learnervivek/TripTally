@@ -33,7 +33,13 @@ import {
   Ticket,
   Footprints,
   Coffee,
-  HelpCircle
+  HelpCircle,
+  Trees,
+  Landmark,
+  Castle,
+  ShoppingBag,
+  Camera,
+  HeartPulse
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -70,18 +76,18 @@ const POPULAR_DESTINATIONS = [
 
 // Curated Travel Interests
 const INTEREST_OPTIONS = [
-  { id: 'adventure', label: 'Adventure & Trekking', icon: '🏔️' },
-  { id: 'nature', label: 'Nature & Wildlife', icon: '🌿' },
-  { id: 'beaches', label: 'Beaches & Coastal', icon: '🏖️' },
-  { id: 'food', label: 'Food & Culinary', icon: '🍛' },
-  { id: 'culture', label: 'Culture & Heritage', icon: '🏛️' },
-  { id: 'history', label: 'History & Forts', icon: '🏰' },
-  { id: 'temples', label: 'Temples & Spiritual', icon: '🛕' },
-  { id: 'nightlife', label: 'Nightlife & Cafes', icon: '🍸' },
-  { id: 'shopping', label: 'Local Bazaars & Shopping', icon: '🛍️' },
-  { id: 'photography', label: 'Photography & Views', icon: '📸' },
-  { id: 'relaxation', label: 'Relaxation & Wellness', icon: '🧘' },
-  { id: 'family-friendly', label: 'Family-Friendly', icon: '👨‍👩‍👧‍👦' },
+  { id: 'adventure', label: 'Adventure & Trekking', icon: Compass },
+  { id: 'nature', label: 'Nature & Wildlife', icon: Trees },
+  { id: 'beaches', label: 'Beaches & Coastal', icon: Sun },
+  { id: 'food', label: 'Food & Culinary', icon: Utensils },
+  { id: 'culture', label: 'Culture & Heritage', icon: Landmark },
+  { id: 'history', label: 'History & Forts', icon: Castle },
+  { id: 'temples', label: 'Temples & Spiritual', icon: Sparkles },
+  { id: 'nightlife', label: 'Nightlife & Cafes', icon: Coffee },
+  { id: 'shopping', label: 'Local Bazaars & Shopping', icon: ShoppingBag },
+  { id: 'photography', label: 'Photography & Views', icon: Camera },
+  { id: 'relaxation', label: 'Relaxation & Wellness', icon: HeartPulse },
+  { id: 'family-friendly', label: 'Family-Friendly', icon: Users },
 ];
 
 // Travel Style Tiers
@@ -380,7 +386,7 @@ export function AiTripPlannerPage() {
           title: res.trip?.title || generatedItinerary.tripTitle,
         });
         toast({
-          title: 'Trip Saved to TripTally! 🎉',
+          title: 'Trip Saved to TripTally!',
           description: `All activities and packing items added to your workspace.`,
           variant: 'success',
         });
@@ -504,8 +510,8 @@ export function AiTripPlannerPage() {
         /* ================== PLANNING FORM VIEW ================== */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 space-y-6">
-            <Card className="border-forest-600/20 shadow-soft-lg">
-              <CardHeader className="bg-gradient-to-r from-forest-50/70 to-ivory-100/50 border-b border-ivory-200">
+            <Card className="border-forest-600/20 shadow-soft-sm">
+              <CardHeader className="bg-ivory-100/60 border-b border-ivory-200">
                 <div className="flex items-center justify-between">
                   <div>
                     <CardTitle className="text-lg text-forest-900 flex items-center gap-2">
@@ -753,6 +759,7 @@ export function AiTripPlannerPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {INTEREST_OPTIONS.map((item) => {
                         const isSelected = interests.includes(item.id);
+                        const Icon = item.icon;
                         return (
                           <button
                             key={item.id}
@@ -764,7 +771,7 @@ export function AiTripPlannerPage() {
                                 : 'bg-white text-charcoal-700 border-ivory-300 hover:border-forest-400 hover:bg-forest-50/30'
                             }`}
                           >
-                            <span className="text-base">{item.icon}</span>
+                            <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-white' : 'text-forest-700'}`} />
                             <span className="truncate">{item.label}</span>
                           </button>
                         );
@@ -920,8 +927,8 @@ export function AiTripPlannerPage() {
 
                 <div className="space-y-3 pt-2 text-xs">
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-forest-800/80 border border-forest-700/60 shadow-soft-sm">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0 mt-0.5">
-                      ✓
+                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-white">Chronological Sequencing</h4>
@@ -932,8 +939,8 @@ export function AiTripPlannerPage() {
                   </div>
 
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-forest-800/80 border border-forest-700/60 shadow-soft-sm">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0 mt-0.5">
-                      ✓
+                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-white">Realistic INR Budgets</h4>
@@ -944,8 +951,8 @@ export function AiTripPlannerPage() {
                   </div>
 
                   <div className="flex items-start gap-3 p-3 rounded-xl bg-forest-800/80 border border-forest-700/60 shadow-soft-sm">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold shrink-0 mt-0.5">
-                      ✓
+                    <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3.5 h-3.5" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-white">Collaborate & Split</h4>
@@ -989,8 +996,8 @@ export function AiTripPlannerPage() {
         /* ================== GENERATED ITINERARY VIEW ================== */
         <div className="space-y-8 animate-fadeIn">
           {/* Hero Summary Card */}
-          <Card className="bg-white border-forest-600/30 shadow-soft-lg overflow-hidden">
-            <div className="bg-gradient-to-r from-forest-900 via-forest-800 to-forest-900 text-ivory-100 p-6 sm:p-8">
+          <Card className="bg-white border-forest-800 shadow-soft overflow-hidden">
+            <div className="bg-forest-900 text-ivory-100 p-6 sm:p-8 border-b border-forest-800">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">

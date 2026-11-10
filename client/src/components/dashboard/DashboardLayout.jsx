@@ -158,9 +158,8 @@ export function DashboardLayout({ children }) {
                 <span className="font-extrabold text-xl tracking-tight text-forest-900 font-display">
                   Trip<span className="text-terracotta-500">Tally</span>
                 </span>
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-terracotta-500" />
               </div>
-              <span className="text-[10px] uppercase font-semibold tracking-wider text-charcoal-400 block">
+              <span className="text-[11px] font-medium text-charcoal-500 block">
                 Travel & Tally Hub
               </span>
             </div>
@@ -201,9 +200,9 @@ export function DashboardLayout({ children }) {
 
         {/* Sidebar Footer User Card */}
         <div className="pt-6 border-t border-ivory-200 space-y-3">
-          <div className="flex items-center justify-between p-2 rounded-2xl bg-ivory-50 border border-ivory-200">
+          <div className="flex items-center justify-between p-2 rounded-xl bg-ivory-50 border border-ivory-200">
             <Link to="/profile" className="flex items-center gap-2.5 min-w-0 flex-1 hover:opacity-80 transition-opacity">
-              <div className="w-9 h-9 rounded-xl bg-forest-600 text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="w-9 h-9 rounded-lg bg-forest-600 text-white font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
                 {user?.avatar ? (
                   <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
                 ) : (

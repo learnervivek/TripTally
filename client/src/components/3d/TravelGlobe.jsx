@@ -87,11 +87,11 @@ export function TravelGlobe({ onPlanTripClick }) {
 
   // Key quick-pick destinations for the top chips bar
   const quickPicks = [
-    { id: 'manali', label: '🏔️ Manali' },
-    { id: 'goa', label: '🏖️ Goa' },
-    { id: 'kashmir', label: '❄️ Kashmir' },
-    { id: 'jaipur', label: '🏰 Jaipur' },
-    { id: 'kerala', label: '🌴 Kerala' },
+    { id: 'manali', label: 'Manali' },
+    { id: 'goa', label: 'Goa' },
+    { id: 'kashmir', label: 'Kashmir' },
+    { id: 'jaipur', label: 'Jaipur' },
+    { id: 'kerala', label: 'Kerala' },
   ];
 
   const handleQuickPick = (pickId) => {

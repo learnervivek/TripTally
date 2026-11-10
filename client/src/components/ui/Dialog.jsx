@@ -56,7 +56,7 @@ export function Dialog({
       {/* Modal Box */}
       <div
         className={cn(
-          'relative w-full bg-white rounded-3xl border border-ivory-300 shadow-soft-xl overflow-hidden z-10 transition-all duration-300 transform',
+          'relative w-full bg-white rounded-2xl border border-ivory-300 shadow-soft-xl overflow-hidden z-10 transition-all duration-300 transform',
           sizes[size],
           className
         )}

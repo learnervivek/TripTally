@@ -12,6 +12,10 @@ import {
   Bell,
   HelpCircle,
   ChevronDown,
+  Hotel,
+  Car,
+  Utensils,
+  Ticket,
 } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import { PAGE_SEO, getFAQSchema, getSoftwareApplicationSchema } from '../data/seoData';
@@ -84,7 +88,7 @@ export default function TravelBudgetPlannerPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-gradient-to-b from-ivory-100/60 to-ivory-50">
+      <section className="relative pt-12 pb-16 lg:pt-16 lg:pb-20 border-b border-ivory-200/80 bg-ivory-100/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -102,7 +106,7 @@ export default function TravelBudgetPlannerPage() {
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200 text-forest-800 text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50/80 border border-forest-200/70 text-forest-800 text-xs font-medium mb-4">
               <PieChart className="w-3.5 h-3.5 text-forest-700" />
               <span>Real-Time Group Cost Estimator</span>
             </div>
@@ -142,7 +146,7 @@ export default function TravelBudgetPlannerPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-wider text-terracotta-600 block mb-1">
+            <span className="text-xs font-semibold text-terracotta-600 block mb-1">
               Interactive Estimator
             </span>
             <h2 className="font-serif text-3xl font-bold text-charcoal-900 mb-2">
@@ -153,7 +157,7 @@ export default function TravelBudgetPlannerPage() {
             </p>
           </div>
 
-          <div className="bg-ivory-50 rounded-3xl border border-ivory-200 p-6 sm:p-10 shadow-soft">
+          <div className="bg-ivory-50/80 rounded-2xl border border-ivory-200/90 p-6 sm:p-8 shadow-soft-sm">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
               {/* Controls Column */}
@@ -161,7 +165,7 @@ export default function TravelBudgetPlannerPage() {
                 
                 {/* Destination Dropdown */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-2">
+                  <label className="block text-xs font-medium text-charcoal-700 mb-2">
                     Select Destination Circuit
                   </label>
                   <select
@@ -179,9 +183,9 @@ export default function TravelBudgetPlannerPage() {
 
                 {/* Travelers Slider */}
                 <div>
-                  <div className="flex items-center justify-between text-xs font-bold text-charcoal-700 mb-2">
+                  <div className="flex items-center justify-between text-xs font-medium text-charcoal-700 mb-2">
                     <span>Number of Travellers:</span>
-                    <span className="text-sm text-forest-700 font-mono">{travelers} {travelers === 1 ? 'Person' : 'People'}</span>
+                    <span className="text-sm font-semibold text-forest-800 tabular-nums">{travelers} {travelers === 1 ? 'Person' : 'People'}</span>
                   </div>
                   <input
                     type="range"
@@ -200,9 +204,9 @@ export default function TravelBudgetPlannerPage() {
 
                 {/* Days Slider */}
                 <div>
-                  <div className="flex items-center justify-between text-xs font-bold text-charcoal-700 mb-2">
+                  <div className="flex items-center justify-between text-xs font-medium text-charcoal-700 mb-2">
                     <span>Trip Duration:</span>
-                    <span className="text-sm text-forest-700 font-mono">{days} Days</span>
+                    <span className="text-sm font-semibold text-forest-800 tabular-nums">{days} Days</span>
                   </div>
                   <input
                     type="range"
@@ -221,7 +225,7 @@ export default function TravelBudgetPlannerPage() {
 
                 {/* Travel Style Buttons */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-charcoal-700 mb-2">
+                  <label className="block text-xs font-medium text-charcoal-700 mb-2">
                     Travel Pace &amp; Comfort
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -234,7 +238,7 @@ export default function TravelBudgetPlannerPage() {
                         key={s.label}
                         type="button"
                         onClick={() => setStyleMultiplier(s.mult)}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                        className={`py-2 px-3 rounded-lg text-xs font-medium border transition-all ${
                           styleMultiplier === s.mult
                             ? 'bg-forest-800 text-ivory-50 border-forest-800'
                             : 'bg-white text-charcoal-700 border-ivory-300 hover:bg-ivory-100'
@@ -249,42 +253,54 @@ export default function TravelBudgetPlannerPage() {
               </div>
 
               {/* Output Results Column */}
-              <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-2xl border-2 border-forest-600/30 shadow-soft">
+              <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-xl border border-forest-600/30 shadow-soft-sm">
                 
-                <span className="text-[11px] font-mono uppercase tracking-wider text-charcoal-400 block mb-1">
+                <span className="text-[11px] uppercase tracking-wider text-charcoal-400 block mb-1">
                   Estimated Total Group Budget
                 </span>
-                <div className="text-3xl sm:text-4xl font-serif font-bold text-charcoal-900 mb-1">
+                <div className="text-3xl sm:text-4xl font-serif font-bold text-charcoal-900 mb-1 tabular-nums">
                   {formatINR(calculatedTotal)}
                 </div>
-                <div className="text-xs text-forest-700 font-semibold mb-6">
+                <div className="text-xs text-forest-700 font-semibold mb-6 tabular-nums">
                   ~ {formatINR(perPerson)} per person ({travelers} travellers)
                 </div>
 
                 {/* Category Allocations */}
                 <div className="space-y-3 mb-6">
-                  <span className="text-xs font-bold uppercase tracking-wider text-charcoal-500 block mb-2">
+                  <span className="text-xs font-medium text-charcoal-500 block mb-2">
                     Category Breakdown:
                   </span>
 
-                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50 border border-ivory-200">
-                    <span className="font-medium text-charcoal-800">🏨 Lodging &amp; Stays</span>
-                    <strong className="font-mono text-charcoal-900">{formatINR(stayAmount)}</strong>
+                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50/70 border border-ivory-200/80">
+                    <span className="font-medium text-charcoal-800 flex items-center gap-2">
+                      <Hotel className="w-3.5 h-3.5 text-forest-700" />
+                      Lodging &amp; Stays
+                    </span>
+                    <strong className="tabular-nums text-charcoal-900 font-semibold">{formatINR(stayAmount)}</strong>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50 border border-ivory-200">
-                    <span className="font-medium text-charcoal-800">🚗 Transit &amp; Cabs</span>
-                    <strong className="font-mono text-charcoal-900">{formatINR(travelAmount)}</strong>
+                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50/70 border border-ivory-200/80">
+                    <span className="font-medium text-charcoal-800 flex items-center gap-2">
+                      <Car className="w-3.5 h-3.5 text-forest-700" />
+                      Transit &amp; Cabs
+                    </span>
+                    <strong className="tabular-nums text-charcoal-900 font-semibold">{formatINR(travelAmount)}</strong>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50 border border-ivory-200">
-                    <span className="font-medium text-charcoal-800">🍽️ Food &amp; Dining</span>
-                    <strong className="font-mono text-charcoal-900">{formatINR(foodAmount)}</strong>
+                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50/70 border border-ivory-200/80">
+                    <span className="font-medium text-charcoal-800 flex items-center gap-2">
+                      <Utensils className="w-3.5 h-3.5 text-forest-700" />
+                      Food &amp; Dining
+                    </span>
+                    <strong className="tabular-nums text-charcoal-900 font-semibold">{formatINR(foodAmount)}</strong>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50 border border-ivory-200">
-                    <span className="font-medium text-charcoal-800">🎟️ Sightseeing &amp; Activities</span>
-                    <strong className="font-mono text-charcoal-900">{formatINR(actAmount)}</strong>
+                  <div className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-ivory-50/70 border border-ivory-200/80">
+                    <span className="font-medium text-charcoal-800 flex items-center gap-2">
+                      <Ticket className="w-3.5 h-3.5 text-forest-700" />
+                      Sightseeing &amp; Activities
+                    </span>
+                    <strong className="tabular-nums text-charcoal-900 font-semibold">{formatINR(actAmount)}</strong>
                   </div>
                 </div>
 
@@ -325,7 +341,7 @@ export default function TravelBudgetPlannerPage() {
             {budgetFaqs.map((faq, idx) => (
               <div
                 key={faq.question}
-                className="rounded-2xl border border-ivory-200/90 overflow-hidden bg-ivory-50/50"
+                className="rounded-xl border border-ivory-200/90 overflow-hidden bg-ivory-50/50"
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
