@@ -2,6 +2,7 @@
 
 [![Tests](https://img.shields.io/badge/tests-187%20passed%20(100%25)-1B4332.svg)](https://github.com)
 [![Gemini AI](https://img.shields.io/badge/AI-Google%20Gemini%203.1%20Flash-4285F4.svg)](https://aistudio.google.com)
+[![Demo Video](https://img.shields.io/badge/YouTube-Demo%20Video-FF0000.svg?logo=youtube&logoColor=white)](https://youtu.be/uWlEnamkHSc)
 
 [![License](https://img.shields.io/badge/license-MIT-E07A5F.svg)](LICENSE)
 [![React](https://img.shields.io/badge/frontend-React%2018%20%2B%20Vite%206-61DAFB.svg)](https://vitejs.dev)
@@ -10,6 +11,14 @@
 
 TripTally is an AI-powered, collaborative group travel workspace and expense tallying platform tailored for Indian and global travellers. Built with an editorial travel aesthetic — featuring a warm ivory canvas, deep forest green accents, terracotta highlights, and Google Fonts (*Plus Jakarta Sans* and *Playfair Display*).
 
+
+---
+
+## 🎬 Product Demo Video
+
+[![TripTally Product Demo Video](https://img.youtube.com/vi/uWlEnamkHSc/maxresdefault.jpg)](https://youtu.be/uWlEnamkHSc)
+
+> **Watch on YouTube:** [TripTally Product Demo Video (60s Walkthrough)](https://youtu.be/uWlEnamkHSc)
 
 ---
 
